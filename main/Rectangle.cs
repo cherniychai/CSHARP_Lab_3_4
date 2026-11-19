@@ -11,7 +11,6 @@ namespace GeometryLab
         public Point2D G { get { return B; } set { SetRectangleVertices(F, value, H); } }
         public Point2D H { get { return C; } set { SetRectangleVertices(F, G, value); } }
 
-        // функция установки координат вершин
         private void SetRectangleVertices(Point2D f, Point2D g, Point2D h)
         {
             Point2D checkedF = ValidateFigurePoint(f, "F");
@@ -22,7 +21,6 @@ namespace GeometryLab
             ValidateRectangle(checkedF, checkedG, checkedH, fourth);
             SetBaseVertices(checkedF, checkedG, checkedH);
         }
-        // четвертая вершина
         public Point2D I
         {
             get
@@ -44,8 +42,7 @@ namespace GeometryLab
         {
         }
 
-        // Создание прямоугольника по трем вершинам F, G, H.
-        // F — общая вершина двух соседних сторон FG и FH.
+        //Создание прямоугольника по трем вершинам F, G, H
         public Rectangle(Point2D f, Point2D g, Point2D h) : base(f, g, h)
         {
             ValidateRectangle(F, G, H, I);
@@ -56,9 +53,7 @@ namespace GeometryLab
         {
         }
 
-        // Создание прямоугольника по вершине F и длинам его сторон.
-        // Сторона FG направлена вдоль положительной оси X,
-        // сторона FH — вдоль положительной оси Y.
+        //Создание прямоугольника по вершине F и длинам его сторон
         public Rectangle(double xF, double yF, double width, double height)
             : this(CreateAxisAlignedVertices(xF, yF, width, height))
         {
@@ -86,6 +81,7 @@ namespace GeometryLab
 
         protected override Point2D[] GetVerticesInternal()
         {
+            // Порядок обхода границы: F -> G -> I -> H
             return new Point2D[] { F, G, I, H };
         }
 
@@ -94,6 +90,7 @@ namespace GeometryLab
             if (vertices == null || vertices.Length != 4)
                 throw new ArgumentException("Для прямоугольника необходимо задать четыре вершины.");
 
+            // В массиве порядок F, G, I, H; в базовом классе хранятся F, G, H
             ValidateRectangle(vertices[0], vertices[1], vertices[3], vertices[2]);
             SetBaseVertices(vertices[0], vertices[1], vertices[3]);
         }

@@ -8,6 +8,4 @@ namespace GeometryLab
     internal sealed class UserCancelledException : Exception
     {
     }
-
-
 }

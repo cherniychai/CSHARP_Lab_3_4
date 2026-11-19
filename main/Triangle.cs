@@ -37,19 +37,20 @@ namespace GeometryLab
         {
         }
 
-        // Создание треугольника по координатам трех вершин
+        //Создание треугольника по координатам трех вершин
         public Triangle(Point2D a, Point2D b, Point2D c)
         {
             SetBaseVertices(a, b, c);
         }
 
-        // Создание треугольника по координатам трех вершин
+        //Создание треугольника по координатам трех вершин
         public Triangle(double x1, double y1, double x2, double y2, double x3, double y3)
             : this(new Point2D(x1, y1), new Point2D(x2, y2), new Point2D(x3, y3))
         {
         }
 
-        // Создание треугольника по длинам сторон
+        //Создание треугольника по длинам сторон:
+
         public Triangle(double sideA, double sideB, double sideC)
             : this(CreateVerticesFromSides(sideA, sideB, sideC))
         {
@@ -121,19 +122,19 @@ namespace GeometryLab
                 throw new ArgumentException("Треугольник не существует: три вершины лежат на одной прямой.");
             }
 
-            // Поля меняются только после полной проверки всех новых значений.
+            // Поля меняются только после полной проверки всех новых значений
             _a = checkedA;
             _b = checkedB;
             _c = checkedC;
         }
 
-        // Возвращает вершины в порядке обхода границы фигуры
+        //Возвращает вершины в порядке обхода границы фигуры
         protected virtual Point2D[] GetVerticesInternal()
         {
             return new Point2D[] { _a, _b, _c };
         }
 
-        // Устанавливает новые вершины. В производном классе метод переопределяется
+        //Устанавливает новые вершины
         protected virtual void SetVerticesInternal(Point2D[] vertices)
         {
             if (vertices == null || vertices.Length != 3)
@@ -217,9 +218,8 @@ namespace GeometryLab
             SetVerticesInternal(newVertices);
         }
 
-        
-        // Для треугольника используются три векторных произведения.
-        public bool ContainsPoint(double x, double y) // Проверка принадлежности точки выпуклому многоугольнику.
+        //Проверка принадлежности точки выпуклому многоугольнику
+        public bool ContainsPoint(double x, double y)
         {
             Point2D p = ValidateFigurePoint(new Point2D(x, y), "P");
             Point2D[] vertices = GetVerticesInternal();
@@ -236,7 +236,7 @@ namespace GeometryLab
                 if (value < -Epsilon) hasNegative = true;
             }
 
-            // Если знаки смешанные, точка снаружи. Нулевое значение означает границу.
+            // Если знаки смешанные, точка снаружи. Нулевое значение означает границу
             return !(hasPositive && hasNegative);
         }
 
@@ -289,7 +289,6 @@ namespace GeometryLab
         {
             return Math.Abs(first - second) <= Epsilon * Math.Max(1.0, Math.Max(Math.Abs(first), Math.Abs(second)));
         }
-
     }
 
 }
